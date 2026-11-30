@@ -16,6 +16,7 @@ function applyTheme(theme) {
   themeToggle.innerHTML = dark
     ? '<i class="bi bi-sun" aria-hidden="true"></i> <span>Light mode</span>'
     : '<i class="bi bi-moon-stars" aria-hidden="true"></i> <span>Dark mode</span>';
+  document.dispatchEvent(new CustomEvent("themechange", { detail: theme }));
 }
 
 function savedTheme() {

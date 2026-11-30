@@ -46,8 +46,8 @@ function changeNode(percent, amount) {
   }
   const up = percent >= 0;
   span.className = up ? "change-up" : "change-down";
-  const icon = document.createElement("i");
-  icon.className = up ? "bi bi-arrow-up" : "bi bi-arrow-down";
+  const icon = document.createElement("span");
+  icon.textContent = up ? "↑" : "↓";
   icon.setAttribute("aria-hidden", "true");
   const words = document.createElement("span");
   words.className = "visually-hidden";

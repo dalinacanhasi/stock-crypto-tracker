@@ -1,8 +1,12 @@
 /* BEGIN Amela Kajtazi. */
 const TWELVE_DATA_BASE = "https://api.twelvedata.com";
-const TWELVE_DATA_KEY = "1ff623626ab8469b8836007bfef694be";
+const TWELVE_DATA_KEY = "YOUR_TWELVE_DATA_KEY";
+const HAS_TWELVE_DATA_KEY = TWELVE_DATA_KEY !== "YOUR_TWELVE_DATA_KEY";
 
 async function twelveData(endpoint, params, symbol) {
+  if (!HAS_TWELVE_DATA_KEY) {
+    throw new TrackerError("Stock search needs a Twelve Data API key. Add your key in js/stocks.js.");
+  }
   const query = new URLSearchParams({ ...params, apikey: TWELVE_DATA_KEY });
   const data = await fetchJSON(TWELVE_DATA_BASE + endpoint + "?" + query, "Twelve Data");
   if (data.status === "error") {
@@ -67,6 +71,9 @@ providers.stock = {
   },
 
   async quotes(assets) {
+    if (!HAS_TWELVE_DATA_KEY) {
+      return {};
+    }
     const symbols = assets.map((asset) => asset.id);
     const data = await twelveData("/quote", { symbol: symbols.join(",") }, symbols.join(", "));
     const bySymbol = data.symbol ? { [data.symbol]: data } : data;
@@ -82,8 +89,8 @@ providers.stock = {
 
   async history(asset, days) {
     const params = days === 1
-      ? { symbol: asset.id, interval: "1h", outputsize: 24 }
-      : { symbol: asset.id, interval: "1day", outputsize: 7 };
+      ? { symbol: asset.id, interval: "15min", outputsize: 26 }
+      : { symbol: asset.id, interval: "1h", outputsize: 35 };
     const data = await twelveData("/time_series", params, asset.id);
     const values = Array.isArray(data.values) ? data.values : [];
     if (values.length === 0) {
