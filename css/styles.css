@@ -1,0 +1,45 @@
+/* BEGIN Dalina Canhasi. */
+html {
+  scroll-padding-top: 4.5rem;
+}
+/* END Dalina Canhasi. */
+
+/* BEGIN Diella Doli. */
+.stat-box {
+  background: var(--bs-tertiary-bg);
+  border-radius: var(--bs-border-radius);
+  padding: 0.6rem 0.75rem;
+  height: 100%;
+  overflow-wrap: anywhere;
+}
+
+.change-up {
+  color: var(--bs-success-text-emphasis);
+}
+
+.change-down {
+  color: var(--bs-danger-text-emphasis);
+}
+
+#currentPrice {
+  overflow-wrap: anywhere;
+}
+/* END Diella Doli. */
+
+/* BEGIN Elisa Braha. */
+.history-scroll {
+  max-height: 360px;
+  overflow-y: auto;
+}
+/* END Elisa Braha. */
+
+/* BEGIN Adea Krasniqi. */
+.asset-link {
+  cursor: pointer;
+}
+
+.asset-icon {
+  width: 24px;
+  height: 24px;
+}
+/* END Adea Krasniqi. */
