@@ -119,7 +119,7 @@ function removeButton(label, onClick) {
   button.type = "button";
   button.className = "btn btn-sm btn-outline-danger";
   button.setAttribute("aria-label", label);
-  button.innerHTML = '<i class="bi bi-x-lg" aria-hidden="true"></i>';
+  button.innerHTML = '<span aria-hidden="true">&times;</span>';
   button.addEventListener("click", (event) => {
     event.stopPropagation();
     onClick();

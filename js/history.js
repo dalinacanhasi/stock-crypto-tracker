@@ -1,9 +1,11 @@
 /* BEGIN Elisa Braha. */
-const historyBody = document.getElementById("historyBody");
+const historyCanvas = document.getElementById("historyChart");
+const historyMessage = document.getElementById("historyMessage");
 const histStart = document.getElementById("histStart");
 const histHigh = document.getElementById("histHigh");
 const histLow = document.getElementById("histLow");
 const histChange = document.getElementById("histChange");
+let historyChart = null;
 
 function samplePoints(points, range) {
   const groups = new Map();
@@ -11,7 +13,7 @@ function samplePoints(points, range) {
     const time = point.time;
     const key = range === 1
       ? time.toDateString() + " " + time.getHours()
-      : time.toDateString();
+      : time.toDateString() + " " + Math.floor(time.getHours() / 6);
     groups.set(key, point);
   });
   return [...groups.values()];
@@ -19,27 +21,42 @@ function samplePoints(points, range) {
 
 function formatTime(time) {
   const options = appState.range === 1
-    ? { weekday: "short", hour: "2-digit", minute: "2-digit" }
-    : { weekday: "short", month: "short", day: "numeric" };
+    ? { hour: "2-digit", minute: "2-digit" }
+    : { month: "short", day: "numeric" };
   return time.toLocaleString("en-US", options);
+}
+
+function chartColors() {
+  const styles = getComputedStyle(document.documentElement);
+  return {
+    text: styles.getPropertyValue("--bs-secondary-color").trim(),
+    grid: styles.getPropertyValue("--bs-border-color-translucent").trim()
+  };
+}
+
+function destroyChart() {
+  if (historyChart) {
+    historyChart.destroy();
+    historyChart = null;
+  }
 }
 
 function clearHistory(message) {
   [histStart, histHigh, histLow, histChange].forEach((box) => {
     box.textContent = "–";
   });
-  const row = document.createElement("tr");
-  const cell = document.createElement("td");
-  cell.colSpan = 3;
-  cell.className = "text-body-secondary";
-  cell.textContent = message;
-  row.append(cell);
-  historyBody.replaceChildren(row);
+  destroyChart();
+  historyMessage.textContent = message;
+  historyMessage.classList.remove("d-none");
 }
 
 function renderHistory(points) {
   if (points.length < 2) {
     clearHistory("No price history is available for this symbol.");
+    return;
+  }
+  if (typeof Chart === "undefined") {
+    clearHistory("The chart library could not be loaded. Check your internet connection.");
     return;
   }
   const prices = points.map((point) => point.price);
@@ -49,26 +66,41 @@ function renderHistory(points) {
   histHigh.textContent = formatPrice(Math.max(...prices));
   histLow.textContent = formatPrice(Math.min(...prices));
   histChange.replaceChildren(changeNode(((last - first) / first) * 100, last - first));
+  historyMessage.classList.add("d-none");
 
-  const rows = points.map((point, index) => {
-    const row = document.createElement("tr");
-    const time = document.createElement("td");
-    time.textContent = formatTime(point.time);
-    const price = document.createElement("td");
-    price.className = "text-end";
-    price.textContent = formatPrice(point.price);
-    const change = document.createElement("td");
-    change.className = "text-end";
-    if (index === 0) {
-      change.textContent = "–";
-    } else {
-      const previous = points[index - 1].price;
-      change.append(changeNode(((point.price - previous) / previous) * 100));
+  const lineColor = last >= first ? "#198754" : "#dc3545";
+  const colors = chartColors();
+  destroyChart();
+  historyChart = new Chart(historyCanvas, {
+    type: "line",
+    data: {
+      labels: points.map((point) => formatTime(point.time)),
+      datasets: [{
+        label: "Price (USD)",
+        data: prices,
+        borderColor: lineColor,
+        backgroundColor: lineColor + "22",
+        fill: true,
+        borderWidth: 2,
+        pointRadius: 0,
+        pointHoverRadius: 4,
+        tension: 0.25
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: "index", intersect: false },
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: (context) => formatPrice(context.parsed.y) } }
+      },
+      scales: {
+        x: { ticks: { color: colors.text, maxTicksLimit: 7, maxRotation: 0 }, grid: { color: colors.grid } },
+        y: { ticks: { color: colors.text, callback: (value) => formatPrice(value) }, grid: { color: colors.grid } }
+      }
     }
-    row.append(time, price, change);
-    return row;
   });
-  historyBody.replaceChildren(...rows.reverse());
 }
 
 async function loadHistory(asset) {
@@ -86,5 +118,17 @@ document.querySelectorAll("input[name='range']").forEach((radio) => {
       loadHistory(appState.asset);
     }
   });
+});
+
+document.addEventListener("themechange", () => {
+  if (!historyChart) {
+    return;
+  }
+  const colors = chartColors();
+  ["x", "y"].forEach((axis) => {
+    historyChart.options.scales[axis].ticks.color = colors.text;
+    historyChart.options.scales[axis].grid.color = colors.grid;
+  });
+  historyChart.update();
 });
 /* END Elisa Braha. */

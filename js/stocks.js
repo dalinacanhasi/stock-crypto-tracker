@@ -82,8 +82,8 @@ providers.stock = {
 
   async history(asset, days) {
     const params = days === 1
-      ? { symbol: asset.id, interval: "1h", outputsize: 24 }
-      : { symbol: asset.id, interval: "1day", outputsize: 7 };
+      ? { symbol: asset.id, interval: "15min", outputsize: 26 }
+      : { symbol: asset.id, interval: "1h", outputsize: 35 };
     const data = await twelveData("/time_series", params, asset.id);
     const values = Array.isArray(data.values) ? data.values : [];
     if (values.length === 0) {

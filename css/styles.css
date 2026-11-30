@@ -27,9 +27,15 @@ html {
 /* END Diella Doli. */
 
 /* BEGIN Elisa Braha. */
-.history-scroll {
-  max-height: 360px;
-  overflow-y: auto;
+.chart-wrap {
+  position: relative;
+  height: 260px;
+}
+
+@media (min-width: 768px) {
+  .chart-wrap {
+    height: 340px;
+  }
 }
 /* END Elisa Braha. */
 
