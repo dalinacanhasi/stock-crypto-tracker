@@ -1,7 +1,7 @@
 /* BEGIN Amela Kajtazi. */
 const TWELVE_DATA_BASE = "https://api.twelvedata.com";
 const TWELVE_DATA_KEY = "047e5538b2404670843eaf20d348ee89";
-const HAS_TWELVE_DATA_KEY = TWELVE_DATA_KEY !== "047e5538b2404670843eaf20d348ee89";
+const HAS_TWELVE_DATA_KEY = TWELVE_DATA_KEY.length > 10;
 
 async function twelveData(endpoint, params, symbol) {
   if (!HAS_TWELVE_DATA_KEY) {
