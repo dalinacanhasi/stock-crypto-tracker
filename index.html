@@ -11,7 +11,7 @@
 </head>
 <body class="d-flex flex-column min-vh-100">
 
-  <nav class="navbar navbar-expand-md bg-body-tertiary border-bottom sticky-top">
+  <nav class="navbar navbar-expand-md app-navbar sticky-top">
     <div class="container">
       <a class="navbar-brand fw-semibold" href="#top"><i class="bi bi-graph-up-arrow text-primary" aria-hidden="true"></i> Stock &amp; Crypto Tracker</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
@@ -31,39 +31,61 @@
     </div>
   </nav>
 
+  <header class="app-hero">
+    <div class="container py-4 py-md-5">
+      <p class="hero-eyebrow mb-2">Live market data</p>
+      <h1 class="hero-title mb-2">Track stocks and crypto in one place</h1>
+      <p class="hero-lead mb-0">Search any symbol for its current price, 24-hour movement and recent trend.</p>
+    </div>
+  </header>
+
   <main id="top" class="container my-4 flex-grow-1">
 <!-- END Dalina Canhasi. -->
 
 <!-- BEGIN Diella Doli. -->
-    <section id="search-section" class="card shadow-sm mb-4">
+    <section id="search-section" class="card app-card mb-4">
       <div class="card-body">
-        <h1 class="h4 mb-3">Search a stock or cryptocurrency</h1>
-        <form id="searchForm" class="row g-2 align-items-end" novalidate>
-          <div class="col-12 col-md-auto">
+        <form id="searchForm" class="row g-3 align-items-end" novalidate>
+          <div class="col-12 col-lg-auto">
             <span class="form-label d-block">Market</span>
-            <div class="btn-group w-100" role="group" aria-label="Market type">
+            <div class="btn-group market-switch w-100" role="group" aria-label="Market type">
               <input type="radio" class="btn-check" name="assetType" id="typeCrypto" value="crypto" autocomplete="off" checked>
               <label class="btn btn-outline-primary" for="typeCrypto"><i class="bi bi-currency-bitcoin" aria-hidden="true"></i> Crypto</label>
               <input type="radio" class="btn-check" name="assetType" id="typeStock" value="stock" autocomplete="off">
               <label class="btn btn-outline-primary" for="typeStock"><i class="bi bi-building" aria-hidden="true"></i> Stock</label>
             </div>
           </div>
-          <div class="col-12 col-md">
+          <div class="col-12 col-lg">
             <label for="searchInput" class="form-label">Symbol</label>
-            <input id="searchInput" class="form-control" type="text" placeholder="e.g. BTC, ETH, AAPL, MSFT" autocomplete="off" required>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-search" aria-hidden="true"></i></span>
+              <input id="searchInput" class="form-control" type="text" placeholder="e.g. BTC, ETH, SOL" autocomplete="off" required>
+            </div>
           </div>
-          <div class="col-12 col-md-auto">
-            <button id="searchButton" class="btn btn-primary w-100" type="submit">
+          <div class="col-12 col-lg-auto">
+            <button id="searchButton" class="btn btn-primary w-100 px-4" type="submit">
               <i class="bi bi-search" aria-hidden="true"></i> Search
             </button>
           </div>
         </form>
         <div class="d-flex flex-wrap gap-2 mt-3" id="quickPicks">
-          <span class="text-body-secondary small align-self-center">Try:</span>
-          <button class="btn btn-sm btn-outline-secondary" type="button" data-type="crypto" data-symbol="btc">BTC</button>
-          <button class="btn btn-sm btn-outline-secondary" type="button" data-type="crypto" data-symbol="eth">ETH</button>
-          <button class="btn btn-sm btn-outline-secondary" type="button" data-type="stock" data-symbol="aapl">AAPL</button>
-          <button class="btn btn-sm btn-outline-secondary" type="button" data-type="stock" data-symbol="msft">MSFT</button>
+          <span class="text-body-secondary small align-self-center me-1">Popular:</span>
+          <button class="btn btn-sm btn-outline-secondary quick-pick" type="button" data-type="crypto" data-symbol="btc">BTC</button>
+          <button class="btn btn-sm btn-outline-secondary quick-pick" type="button" data-type="crypto" data-symbol="eth">ETH</button>
+          <button class="btn btn-sm btn-outline-secondary quick-pick" type="button" data-type="crypto" data-symbol="sol">SOL</button>
+          <button class="btn btn-sm btn-outline-secondary quick-pick" type="button" data-type="crypto" data-symbol="xrp">XRP</button>
+          <button class="btn btn-sm btn-outline-secondary quick-pick" type="button" data-type="crypto" data-symbol="bnb">BNB</button>
+          <button class="btn btn-sm btn-outline-secondary quick-pick" type="button" data-type="crypto" data-symbol="ada">ADA</button>
+          <button class="btn btn-sm btn-outline-secondary quick-pick" type="button" data-type="crypto" data-symbol="doge">DOGE</button>
+          <button class="btn btn-sm btn-outline-secondary quick-pick" type="button" data-type="crypto" data-symbol="dot">DOT</button>
+          <button class="btn btn-sm btn-outline-secondary quick-pick" type="button" data-type="stock" data-symbol="aapl">AAPL</button>
+          <button class="btn btn-sm btn-outline-secondary quick-pick" type="button" data-type="stock" data-symbol="msft">MSFT</button>
+          <button class="btn btn-sm btn-outline-secondary quick-pick" type="button" data-type="stock" data-symbol="googl">GOOGL</button>
+          <button class="btn btn-sm btn-outline-secondary quick-pick" type="button" data-type="stock" data-symbol="amzn">AMZN</button>
+          <button class="btn btn-sm btn-outline-secondary quick-pick" type="button" data-type="stock" data-symbol="nvda">NVDA</button>
+          <button class="btn btn-sm btn-outline-secondary quick-pick" type="button" data-type="stock" data-symbol="tsla">TSLA</button>
+          <button class="btn btn-sm btn-outline-secondary quick-pick" type="button" data-type="stock" data-symbol="meta">META</button>
+          <button class="btn btn-sm btn-outline-secondary quick-pick" type="button" data-type="stock" data-symbol="jpm">JPM</button>
         </div>
 <!-- END Diella Doli. -->
 <!-- BEGIN Elisa Braha. -->
@@ -80,14 +102,17 @@
 <!-- END Dalina Canhasi. -->
 
 <!-- BEGIN Diella Doli. -->
-        <section id="price-section" class="card shadow-sm mb-4">
+        <section id="price-section" class="card app-card mb-4">
           <div class="card-body">
-            <div id="pricePlaceholder" class="text-body-secondary py-4 text-center">Search for a symbol to see its price.</div>
+            <div id="pricePlaceholder" class="text-body-secondary py-5 text-center">
+              <i class="bi bi-search d-block fs-1 mb-2 opacity-50" aria-hidden="true"></i>
+              Search for a symbol to see its price.
+            </div>
             <div id="priceContent" class="d-none">
-              <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
-                <img id="assetImage" src="data:," alt="" width="48" height="48" class="rounded-circle d-none">
+              <div class="d-flex flex-wrap align-items-center gap-3 mb-3">
+                <img id="assetImage" src="data:," alt="" width="52" height="52" class="rounded-circle d-none">
                 <div class="me-auto">
-                  <h2 id="assetName" class="h4 mb-1"></h2>
+                  <h2 id="assetName" class="h3 mb-1"></h2>
                   <span id="assetSymbol" class="badge text-bg-secondary"></span>
                   <span id="assetType" class="badge text-bg-info"></span>
                 </div>
@@ -104,11 +129,11 @@
 <!-- END Adea Krasniqi. -->
 <!-- BEGIN Diella Doli. -->
               </div>
-              <div class="d-flex flex-wrap align-items-baseline gap-3">
-                <span id="currentPrice" class="display-6 fw-semibold"></span>
+              <div class="d-flex flex-wrap align-items-center gap-3">
+                <span id="currentPrice" class="price-display"></span>
                 <span id="priceChange" class="fs-5 fw-semibold"></span>
               </div>
-              <p id="changeNote" class="text-body-secondary small mb-3"></p>
+              <p id="changeNote" class="text-body-secondary small mb-3 mt-2"></p>
               <div id="priceStats" class="row row-cols-2 row-cols-md-4 g-2"></div>
             </div>
           </div>
@@ -116,7 +141,7 @@
 <!-- END Diella Doli. -->
 
 <!-- BEGIN Elisa Braha. -->
-        <section id="history-section" class="card shadow-sm mb-4">
+        <section id="history-section" class="card app-card mb-4">
           <div class="card-body">
             <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
               <h2 class="h5 mb-0 me-auto">Price history</h2>
@@ -133,20 +158,11 @@
               <div class="col"><div class="stat-box"><div class="small text-body-secondary">Low</div><div id="histLow" class="fw-semibold">–</div></div></div>
               <div class="col"><div class="stat-box"><div class="small text-body-secondary">Change</div><div id="histChange" class="fw-semibold">–</div></div></div>
             </div>
-            <div class="table-responsive history-scroll">
-              <table class="table table-sm table-striped align-middle mb-0">
-                <thead class="sticky-top">
-                  <tr>
-                    <th scope="col">Time</th>
-                    <th scope="col" class="text-end">Price</th>
-                    <th scope="col" class="text-end">Change</th>
-                  </tr>
-                </thead>
-                <tbody id="historyBody">
-                  <tr><td colspan="3" class="text-body-secondary">No history loaded yet.</td></tr>
-                </tbody>
-              </table>
+            <div class="chart-wrap">
+              <canvas id="historyChart" aria-label="Line chart of recent prices" role="img"></canvas>
             </div>
+            <p id="historyEmpty" class="text-body-secondary small mb-0 mt-2">No history loaded yet.</p>
+            <p id="historyTable" class="visually-hidden"></p>
           </div>
         </section>
 <!-- END Elisa Braha. -->
@@ -157,7 +173,7 @@
 <!-- END Dalina Canhasi. -->
 
 <!-- BEGIN Adea Krasniqi. -->
-        <section id="refresh-section" class="card shadow-sm mb-4">
+        <section id="refresh-section" class="card app-card mb-4">
           <div class="card-body">
             <h2 class="h5">Auto-refresh</h2>
             <div class="input-group">
@@ -179,7 +195,7 @@
           </div>
         </section>
 
-        <section id="watchlist-section" class="card shadow-sm mb-4">
+        <section id="watchlist-section" class="card app-card mb-4">
           <div class="card-body">
             <h2 class="h5">Watchlist</h2>
             <p id="watchEmpty" class="text-body-secondary small mb-0">No favorites yet. Use the star button to add one.</p>
@@ -194,7 +210,7 @@
 <!-- END Dalina Canhasi. -->
 
 <!-- BEGIN Adea Krasniqi. -->
-    <section id="compare-section" class="card shadow-sm mb-4">
+    <section id="compare-section" class="card app-card mb-4">
       <div class="card-body">
         <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
           <h2 class="h5 mb-0 me-auto">Comparison</h2>
@@ -222,7 +238,7 @@
 <!-- BEGIN Dalina Canhasi. -->
   </main>
 
-  <footer class="bg-body-tertiary border-top py-3 mt-auto">
+  <footer class="app-footer mt-auto py-4">
     <div class="container small">
       <div class="fw-semibold">Group B · Client Programming, Fall 2026 · RIT Kosovo</div>
       <div>Dalina Canhasi · Diella Doli · Amela Kajtazi · Elisa Braha · Adea Krasniqi</div>
@@ -234,6 +250,7 @@
   <script src="js/app.js"></script>
 <!-- END Dalina Canhasi. -->
 <!-- BEGIN Elisa Braha. -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="js/feedback.js"></script>
   <script src="js/history.js"></script>
 <!-- END Elisa Braha. -->
