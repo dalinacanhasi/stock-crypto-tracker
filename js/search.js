@@ -107,12 +107,26 @@ async function loadAsset(asset) {
   stampUpdated();
 }
 
+const marketPlaceholders = {
+  crypto: "e.g. BTC, ETH, SOL",
+  stock: "e.g. AAPL, MSFT, NVDA"
+};
+
 function selectedType() {
   return document.querySelector("input[name='assetType']:checked").value;
 }
 
+function syncMarket() {
+  const type = selectedType();
+  searchInput.placeholder = marketPlaceholders[type];
+  quickPicks.querySelectorAll("button[data-symbol]").forEach((button) => {
+    button.classList.toggle("d-none", button.dataset.type !== type);
+  });
+}
+
 function selectType(type) {
   document.getElementById(type === "stock" ? "typeStock" : "typeCrypto").checked = true;
+  syncMarket();
 }
 
 function searchAsset(type, query) {
@@ -128,12 +142,28 @@ searchForm.addEventListener("submit", (event) => {
   searchAsset(selectedType(), searchInput.value);
 });
 
+document.querySelectorAll("input[name='assetType']").forEach((radio) => {
+  radio.addEventListener("change", () => {
+    syncMarket();
+    clearAlert();
+    const typed = searchInput.value.trim();
+    if (typed) {
+      searchAsset(selectedType(), typed);
+    } else {
+      searchInput.focus();
+    }
+  });
+});
+
 quickPicks.addEventListener("click", (event) => {
   const button = event.target.closest("button[data-symbol]");
   if (button) {
     selectType(button.dataset.type);
+    clearAlert();
     searchInput.value = button.dataset.symbol.toUpperCase();
     searchAsset(button.dataset.type, button.dataset.symbol);
   }
 });
+
+syncMarket();
 /* END Diella Doli. */

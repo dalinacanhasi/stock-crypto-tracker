@@ -7,6 +7,7 @@ const lists = {
   compare: loadList(COMPARE_KEY, [
     { type: "crypto", id: "bitcoin", symbol: "btc", name: "Bitcoin" },
     { type: "crypto", id: "ethereum", symbol: "eth", name: "Ethereum" },
+    { type: "crypto", id: "solana", symbol: "sol", name: "Solana" },
     { type: "stock", id: "AAPL", symbol: "aapl", name: "Apple Inc." }
   ])
 };
